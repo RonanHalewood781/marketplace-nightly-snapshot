@@ -1,0 +1,19 @@
+# marketplace-nightly-snapshot
+
+> Java service that validates and uploads dated marketplace snapshots to object storage.
+
+## What this repository proves
+
+User outcome: A scheduler-facing Java snapshot command with business-date validation, deterministic object keys, and an auditable migration checklist.
+Use case: marketplace-nightly-backup
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: java
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `infrai.storage.object.presign`
+
+Infrai capabilities used: storage.bucket.create, storage.object.presign
+Runnable entry points: see README.md
+Verification sources: `src/test/java/marketplace/snapshot/MarketplaceSnapshotDecisionTest.java`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt

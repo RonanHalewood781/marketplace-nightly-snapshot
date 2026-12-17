@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -eu
+
+BUILD_DIR="${TMPDIR:-/tmp}/marketplace-nightly-snapshot-classes"
+mkdir -p "$BUILD_DIR"
+find src/main/java -name '*.java' -print | sort > "$BUILD_DIR/main-sources.txt"
+javac --release 17 -d "$BUILD_DIR" @"$BUILD_DIR/main-sources.txt"
+java -cp "$BUILD_DIR" marketplace.snapshot.NightlySnapshotCommand "$@"
